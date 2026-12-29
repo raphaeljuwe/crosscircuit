@@ -1,0 +1,49 @@
+{
+ "claims": [
+  {
+   "claim": "true feature set",
+   "verdict": "PASS",
+   "reason": "effect survives clustered inference (t_fam=8.37)",
+   "t_item": 7.37,
+   "t_family": 8.37
+  },
+  {
+   "claim": "magnitude-confounded (batch8-like)",
+   "verdict": "INCONCLUSIVE",
+   "reason": "norm matching failed: ratio 145x",
+   "t_item": 7.42,
+   "t_family": 6.01
+  },
+  {
+   "claim": "selection-circular",
+   "verdict": "NOT_EVALUABLE",
+   "reason": "selection/evaluation overlap on 30 items",
+   "t_item": 5.87,
+   "t_family": 8.28
+  },
+  {
+   "claim": "null, family-clustered",
+   "verdict": "FAIL",
+   "reason": "no effect under family-clustered inference (t_fam=1.53, t_item=3.32)",
+   "t_item": 3.32,
+   "t_family": 1.53
+  }
+ ],
+ "circuits": {
+  "true {A,B}": {
+   "faithfulness": 1.0,
+   "completeness": 1.0,
+   "minimality": 0.499
+  },
+  "missing {A}": {
+   "faithfulness": 0.493,
+   "completeness": 0.493,
+   "minimality": 0.493
+  },
+  "spurious {A,B,C}": {
+   "faithfulness": 1.0,
+   "completeness": 1.0,
+   "minimality": 0.0
+  }
+ }
+}
