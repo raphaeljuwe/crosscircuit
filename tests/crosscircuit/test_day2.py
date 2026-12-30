@@ -13,7 +13,7 @@ class Day2(unittest.TestCase):
             evaluation_item_ids=[1, 2])
 
     def test_tiers_honest(self):
-        self.assertIn("spec_only", MATURITY["quantize"])
+        self.assertIn("experimental", MATURITY["quantize"])
         self.assertIn("diagnostic", MATURITY["steer"])
 
     def test_rank_one(self):

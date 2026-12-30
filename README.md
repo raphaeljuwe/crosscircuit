@@ -84,8 +84,8 @@ docs/day1_synthetic_and_scoring.md.
 | Action | Tier |
 |---|---|
 | ablate | real: hook ablation (zero or mean) at named site; diagnostic-only unless PASS |
-| edit | interface: rank-one edit math; ROME/MEMIT parity is roadmap |
-| lora | producer_required: circuit-restricted target modules spec; training wraps existing producer |
-| prune | experimental: circuit mask spec real; structural weight zeroing not validated on VLM |
-| quantize | spec_only: protect-tier specification; no VLM quantization backend exercised |
+| edit | experimental: rank-one edit applied+tested on tiny model; ROME/MEMIT parity is roadmap |
+| lora | experimental: circuit-restricted LoRA wrap+train step built+tested on tiny model; not trained on VLM |
+| prune | experimental: structural zeroing built+tested on tiny model; not validated on VLM |
+| quantize | experimental: dynamic int8 built+tested on tiny model; protect-tier spec; no VLM backend exercised |
 | steer | real: hook steering at named site; diagnostic-only unless verdict PASS |
