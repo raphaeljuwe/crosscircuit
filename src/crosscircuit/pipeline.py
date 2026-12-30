@@ -28,6 +28,8 @@ class Pipeline:
         if self.circuit is None:
             raise RuntimeError("discover first")
         records = self.adapter.evaluate_records(self.circuit, self.task)
+        if norm_ratios is None:
+            norm_ratios = self.circuit.provenance.get("norm_ratios")
         self.evaluation = evaluate_circuit(
             self.circuit, records, norm_ratios,
             explained_variance=explained_variance)

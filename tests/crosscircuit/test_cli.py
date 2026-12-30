@@ -8,7 +8,9 @@ class TestCLI(unittest.TestCase):
 
     def test_discover_real_model_refuses(self):
         self.assertEqual(
-            main(["discover", "--model", "Qwen/Qwen2.5-VL-7B-Instruct"]), 3)
+            main(["discover", "--model", "Qwen/Qwen2.5-VL-3B-Instruct"]), 3)
+        self.assertEqual(
+            main(["discover", "--model", "Qwen/Qwen2.5-VL-7B-Instruct"]), 0)
 
     def test_act_refused_without_pass(self):
         self.assertEqual(

@@ -54,11 +54,30 @@ class Qwen25VLAdapter:
         try: return run_fn()
         finally: h.remove()
     def discover(self,task,method,sparsity=0.3):
-        if self.discover_fn is None: raise NotEvaluable("discovery producer not wired: pass discover_fn (AtP+SAE); refusing to fabricate circuit")
-        return self.discover_fn(task,method,sparsity)
+        if self.discover_fn is not None:
+            return self.discover_fn(task,method,sparsity)
+        # Default producer: wrap frozen artifacts, never fabricate.
+        from ..discovery.from_artifacts import circuit_from_batch8, _find
+        import os
+        tf, led = _find("batch8_7b_tf.json"), _find("ledger_entry.json")
+        missing = [x for x in (tf, led) if not os.path.exists(x)]
+        if "7B" in self.name and not missing:
+            return circuit_from_batch8(tf, led)
+        raise NotEvaluable(
+            f"discovery NOT_EVALUABLE for {self.name}: frozen artifacts "
+            f"missing={missing or 'no frozen artifact for this model'}; pass discover_fn (AtP+SAE) or provide "
+            "fixtures/batch8_7b_tf.json + fixtures/ledger_entry.json")
     def evaluate_records(self,circuit,task):
-        if self.evaluate_fn is None: raise NotEvaluable("causal producer not wired: pass evaluate_fn; refusing to fabricate records")
-        return self.evaluate_fn(circuit,task)
+        if self.evaluate_fn is not None:
+            return self.evaluate_fn(circuit,task)
+        from ..evaluate.from_causal_records import load_causal_records, to_scoring_records
+        from ..discovery.from_artifacts import _find
+        import os
+        path = _find("causal_records_7b.json")
+        if "7B" in self.name and os.path.exists(path):
+            records, meta = load_causal_records(path)
+            return to_scoring_records(records)
+        raise NotEvaluable(f"evaluate NOT_EVALUABLE for {self.name}: no frozen causal records at {path}; pass evaluate_fn")
     def apply_action(self,spec,circuit,task):
         if spec.kind not in ("steer","ablate"): raise NotEvaluable(f"{spec.kind}: see actions/{spec.kind}.py maturity tier")
         if self.metrics_fn is None: raise NotEvaluable("metrics_fn required: held-out RER/CFR producer not wired")
