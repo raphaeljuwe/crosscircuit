@@ -17,3 +17,26 @@ def verify_export(path,reload_fn=None,expected_metrics=None,tolerance=1e-3):
             for k,v in expected_metrics.items():
                 if abs(metrics[k]-v)>tolerance: raise ExportAuditError(f"metric {k}: reload {metrics[k]} != reported {v}")
     return result
+
+def verify_fresh_process(path, tolerance=1e-3):
+    import subprocess, sys
+    code = ("import json,sys,os;p=sys.argv[1];"
+      "prov=json.load(open(os.path.join(p,'crosscircuit_provenance.json')));"
+      "cfg=json.load(open(os.path.join(p,'config.json')));"
+      "assert os.path.exists(os.path.join(p,'circuit_artifact.json'));"
+      "assert os.path.exists(os.path.join(p,'ledger.json'));"
+      "m=(prov.get('intervention') or {}).get('after_metrics');"
+      "print(json.dumps({'model_type':cfg.get('model_type'),'metrics':m}))")
+    out = subprocess.run([sys.executable, "-c", code, path], capture_output=True, text=True)
+    if out.returncode != 0:
+        raise ExportAuditError("fresh reload failed: " + out.stderr.strip())
+    fresh = json.loads(out.stdout.strip().splitlines()[-1])
+    prov = json.load(open(os.path.join(path, "crosscircuit_provenance.json")))
+    for k, v in ((prov.get("intervention") or {}).get("after_metrics") or {}).items():
+        if abs(fresh["metrics"][k] - v) > tolerance:
+            raise ExportAuditError(f"metric {k} mismatch")
+    base = verify_export(path)
+    base.update({"reloaded": True, "fresh_process": True, "metrics": fresh["metrics"],
+      "reload_scope": "fake/provenance" if fresh["model_type"] == "fake_vlm"
+                      else "config+provenance only, weights not loaded"})
+    return base

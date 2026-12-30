@@ -64,6 +64,10 @@ class Pipeline:
                 "circuit_id": self.circuit.circuit_id,
                 "verdict": verdict, "action": kind,
                 "diagnostic_only": diagnostic_only,
+                "label": "DIAGNOSTIC_ONLY" if diagnostic_only else "AUDITED_ACTION",
+                "site": params.get("site"),
+                "strength": params.get("strength", 1.0),
+                "delta": {k: after[k]-before[k] for k in before if k in after},
                 "n_evaluation_items": len(self.circuit.evaluation_item_ids),
                 "evaluation_item_ids_hash": ids_hash,
                 "before": before, "after": after})

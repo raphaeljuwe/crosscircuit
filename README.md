@@ -78,3 +78,14 @@ Tests:
 
 Definitions: docs/THEORY.md. Synthetic validation:
 docs/day1_synthetic_and_scoring.md.
+
+## Action maturity tiers
+
+| Action | Tier |
+|---|---|
+| ablate | real: hook ablation (zero or mean) at named site; diagnostic-only unless PASS |
+| edit | interface: rank-one edit math; ROME/MEMIT parity is roadmap |
+| lora | producer_required: circuit-restricted target modules spec; training wraps existing producer |
+| prune | experimental: circuit mask spec real; structural weight zeroing not validated on VLM |
+| quantize | spec_only: protect-tier specification; no VLM quantization backend exercised |
+| steer | real: hook steering at named site; diagnostic-only unless verdict PASS |

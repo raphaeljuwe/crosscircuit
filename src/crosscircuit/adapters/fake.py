@@ -68,3 +68,9 @@ class FakeVLMAdapter:
             json.dump(provenance, f, indent=2)
         with open(os.path.join(path, "model.safetensors"), "wb") as f:
             f.write(b"FAKE")
+        with open(os.path.join(path, "circuit_artifact.json"), "w") as f:
+            json.dump(provenance.get("circuit", {}), f, indent=2)
+        with open(os.path.join(path, "ledger.json"), "w") as f:
+            json.dump((provenance.get("intervention") or {}).get("ledger_entry", {}), f, indent=2)
+        with open(os.path.join(path, "README.md"), "w") as f:
+            f.write("# fake-vlm checkpoint\n\nAudit status: " + str(provenance.get("audit_status")) + "\n")

@@ -73,4 +73,6 @@ class Qwen25VLAdapter:
         if self.processor is not None: self.processor.save_pretrained(path)
         with open(os.path.join(path,"crosscircuit_provenance.json"),"w") as f: json.dump(provenance,f,indent=2,default=str)
         with open(os.path.join(path,"circuit_artifact.json"),"w") as f: json.dump(provenance.get("circuit",{}),f,indent=2,default=str)
+        with open(os.path.join(path,"ledger.json"),"w") as f: json.dump((provenance.get("intervention") or {}).get("ledger_entry",{}),f,indent=2,default=str)
+        with open(os.path.join(path,"README.md"),"w") as f: f.write("# checkpoint\n\nAudit status: "+str(provenance.get("audit_status"))+"\n")
         return path
