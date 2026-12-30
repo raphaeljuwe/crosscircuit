@@ -21,7 +21,7 @@ class Day2(unittest.TestCase):
         self.assertEqual(d, [[2.0, 0.0], [4.0, 0.0]])
 
     def test_adapter_refuses_fabrication(self):
-        a = Qwen25VLAdapter("Qwen/Qwen2.5-VL-7B-Instruct")
+        a = Qwen25VLAdapter("Qwen/Qwen2.5-VL-3B-Instruct")  # no frozen artifact: must refuse
         with self.assertRaises(NotEvaluable):
             a.discover(None, "x")
         with self.assertRaises(NotEvaluable):
