@@ -33,7 +33,7 @@ def verify_fresh_process(path, tolerance=1e-3):
     fresh = json.loads(out.stdout.strip().splitlines()[-1])
     prov = json.load(open(os.path.join(path, "crosscircuit_provenance.json")))
     for k, v in ((prov.get("intervention") or {}).get("after_metrics") or {}).items():
-        if abs(fresh["metrics"][k] - v) > tolerance:
+        if isinstance(v, (int, float)) and abs(fresh["metrics"][k] - v) > tolerance:
             raise ExportAuditError(f"metric {k} mismatch")
     base = verify_export(path)
     base.update({"reloaded": True, "fresh_process": True, "metrics": fresh["metrics"],

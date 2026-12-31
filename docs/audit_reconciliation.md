@@ -1,0 +1,11 @@
+# Audit reconciliation, historical, immutable
+- causal_records sha256: cfca8cacf7e5949596679ea414f7b75ccfdb7a55b58626dd8bf03bd420ddea18
+- items_flip sha256: 34f1a4b2f10ee655a0a4d48ad71a4bceaaf8dcf02e8ac5faaf4ad4afd4093c57
+- items_consistent sha256: 042866f53c1e373695d5ab7813780ff106fff1671a1bf71361a08d734cf8ac45
+- build_manifest sha256: 07fac150ca2f0e5e27daf2aec4a74f16b10503639c33493b557c60fe232bc7d1
+- Audit n=46 flip-only, consistent_before all False, site mlp_out18
+- Current: 32 flip in audit, 32 consistent not in audit
+- 14 legacy ids: 105, 301, 330, 337, 353, 939, 962, 1059, 1402, 2048, 2228, 2425, 3503, 4345
+- Features 15589 6606 2071 15056 7044, norm ratios 145.4 207.0 3.0 13.4 217.8 FAILED 0.5x-2x
+- SAE EV NOT MEASURED, selection ids UNKNOWN, overlap UNKNOWN
+- Verdict INCONCLUSIVE, act/export REFUSED

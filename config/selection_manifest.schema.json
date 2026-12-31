@@ -1,0 +1,11 @@
+{
+  "dataset_hash": null,
+  "model_name": "Qwen2.5-VL-7B-Instruct",
+  "model_revision": null,
+  "discovery_ids": [],
+  "evaluation_ids": [],
+  "selection_method": "AtP+SAE",
+  "seed": 42,
+  "split_salt": "restmi-v1",
+  "selection_provenance": "new_run"
+}

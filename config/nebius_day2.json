@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "PIN_ON_NEBIUS",
+  "site": "mlp_out18",
+  "norm_band": [
+    0.5,
+    2.0
+  ],
+  "arms": [
+    "feature_set",
+    "random_k",
+    "without_15589",
+    "without_6606",
+    "without_2071",
+    "without_15056",
+    "without_7044"
+  ],
+  "dvc_push_after": [
+    "sae",
+    "discovery",
+    "causal",
+    "audit"
+  ]
+}
