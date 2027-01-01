@@ -16,7 +16,13 @@ def load_causal_records(path=None):
             path = "fixtures/causal_records_7b.json"
     with open(path) as f:
         data = json.load(f)
-    return data["records"], data
+    records=[]
+    for r in data["records"]:
+        r=dict(r)
+        if r.get("condition")=="set_top":
+            r["condition"]="feature_set"
+        records.append(r)
+    return records, data
 
 def to_scoring_records(records, features=(15589, 6606, 2071, 15056, 7044)):
     """Convert producer causal records to scoring records."""
