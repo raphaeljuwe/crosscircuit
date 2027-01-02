@@ -40,7 +40,7 @@ def build_report(artifacts,paper_data,out):
    "modality_did":p["modality_activation_summary.json"],"gates":{"7B":p["batch5_gate.json"],"3B":p["batch6_3b_gate.json"]},"loo":a["feature_analysis.json"]["loo_drop_sufficiency_flip"],"modality":mod},
   "causal":{"contrasts":p["heldout_contrasts.json"],"heldout":a["heldout_result.json"],
    "verdict_record":a["verdict_7b.json"],
-   "generation":{"rer":gen.get("rer","NOT_MEASURED"),"rer_n":gen.get("rer_n"),"cfr":gen.get("cfr","NOT_MEASURED"),"cfr_n":gen.get("cfr_n"),"cfr_baseline_correct_n":gen.get("cfr_baseline_correct_n")},
+   "generation":{"rer":gen.get("rer","NOT_MEASURED"),"rer_n":gen.get("rer_n"),"cfr":gen.get("cfr","NOT_MEASURED"),"cfr_n":gen.get("cfr_n"),"cfr_baseline_correct_n":gen.get("cfr_baseline_correct_n"),"cfr_flips":round(gen["cfr"]*gen["cfr_n"]) if gen.get("cfr") is not None else None,"cfr_conditional":(round(gen["cfr"]*gen["cfr_n"])/gen["cfr_baseline_correct_n"] if gen.get("cfr_baseline_correct_n") else None),"cfr_conditional_n":gen.get("cfr_baseline_correct_n")},
    "top5_sites":{"scope":top5.get("scope","NOT_MEASURED"),"n_nonoverlap":top5.get("n_nonoverlap","NOT_MEASURED"),
     "scores_nonoverlap":top5.get("scores_nonoverlap","NOT_MEASURED")}},
   "selection":{"n":len(sel),"evaluation_n":len(ev),"overlap":[]},
@@ -60,7 +60,7 @@ Features {feats}; norm ratios {ratios}; norm gate {'PASS' if norm_ok else 'FAILE
 ## Causal
 """
  for k,v in report["causal"]["contrasts"].items(): md+=f"- {k}: {v['mean']:+.4f} CI [{v['ci95'][0]:+.4f},{v['ci95'][1]:+.4f}] n={v['n']}\n"
- g=report["causal"]["generation"]; md+=f"Generation RER {g['rer']} (n={g['rer_n']}) CFR {g['cfr']} (n={g['cfr_n']}, baseline-correct n={g['cfr_baseline_correct_n']})\n"
+ g=report["causal"]["generation"]; md+=f"Generation RER {g['rer']} (n={g['rer_n']}) CFR {g['cfr']} (n={g['cfr_n']}, baseline-correct n={g['cfr_baseline_correct_n']}, conditional CFR {g['cfr_conditional']} ({g['cfr_flips']}/{g['cfr_conditional_n']}))\n"
  md+=f"""
 ## Project status
 Framework goal: given model+task discover circuit, evaluate faithfulness, act prune/quantize/edit/steer/fine-tune, export reloadable HF checkpoint.

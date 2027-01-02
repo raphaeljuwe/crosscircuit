@@ -1,0 +1,16 @@
+{
+  "causal_batch9_7b.json": {
+    "source": "rest-mechinterp/research_paper/data/batch9_7b_tf_controls.json",
+    "source_sha256": "247a04b5bc69fe68d5b5d08b8288e6a879d9b52afa1050416155d614137b204a",
+    "items": 46,
+    "group_assumption": "consistent_before=False",
+    "status": "HISTORICAL_TF_NOT_HELDOUT_REPLICATION"
+  },
+  "causal_batch10_7b.json": {
+    "source": "rest-mechinterp/research_paper/data/batch10_7b_consistent_tf.json",
+    "source_sha256": "155e486f61665fca4f0d14f1fc4cf5a45a93fb4c2c3265fa23e98cca0278a19f",
+    "items": 32,
+    "group_assumption": "consistent_before=True",
+    "status": "HISTORICAL_TF_NOT_HELDOUT_REPLICATION"
+  }
+}

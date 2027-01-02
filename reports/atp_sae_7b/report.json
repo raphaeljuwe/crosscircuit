@@ -85,6 +85,9 @@
     "generation": {
       "cfr": 0.0,
       "cfr_baseline_correct_n": 4,
+      "cfr_conditional": 0.0,
+      "cfr_conditional_n": 4,
+      "cfr_flips": 0,
       "cfr_n": 16,
       "rer": 0.0625,
       "rer_n": 16
