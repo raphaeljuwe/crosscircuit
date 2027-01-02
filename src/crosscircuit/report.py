@@ -60,7 +60,7 @@ Features {feats}; norm ratios {ratios}; norm gate {'PASS' if norm_ok else 'FAILE
 ## Causal
 """
  for k,v in report["causal"]["contrasts"].items(): md+=f"- {k}: {v['mean']:+.4f} CI [{v['ci95'][0]:+.4f},{v['ci95'][1]:+.4f}] n={v['n']}\n"
- md+=f"Generation RER {report['causal']['generation']['rer']} CFR {report['causal']['generation']['cfr']}\n"
+ g=report["causal"]["generation"]; md+=f"Generation RER {g['rer']} (n={g['rer_n']}) CFR {g['cfr']} (n={g['cfr_n']}, baseline-correct n={g['cfr_baseline_correct_n']})\n"
  md+=f"""
 ## Project status
 Framework goal: given model+task discover circuit, evaluate faithfulness, act prune/quantize/edit/steer/fine-tune, export reloadable HF checkpoint.
@@ -91,14 +91,14 @@ def _figures(r,O):
  items=list(r["causal"]["contrasts"].items())
  plt.figure(figsize=(8,4)); plt.errorbar([v["mean"] for _,v in items],range(len(items)),
   xerr=[[v["mean"]-v["ci95"][0] for _,v in items],[v["ci95"][1]-v["mean"] for _,v in items]],fmt="o")
- plt.yticks(range(len(items)),[k for k,_ in items]); plt.axvline(0); plt.tight_layout(); plt.savefig(F/"causal_controls.png"); plt.close()
+ plt.yticks(range(len(items)),[k for k,_ in items]); plt.axvline(0); plt.xlabel("Mean delta (95% CI)"); plt.title("Held-out causal contrasts"); plt.tight_layout(); plt.savefig(F/"causal_controls.png"); plt.close()
  did=r["sae"]["modality_did"]; plt.figure(figsize=(8,4)); ks=list(did)
  plt.errorbar([did[k]["flip_minus_consistent"]["mean"] for k in ks],range(len(ks)),xerr=[[did[k]["flip_minus_consistent"]["mean"]-did[k]["flip_minus_consistent"]["ci95"][0] for k in ks],[did[k]["flip_minus_consistent"]["ci95"][1]-did[k]["flip_minus_consistent"]["mean"] for k in ks]],fmt="o")
- plt.yticks(range(len(ks)),ks); plt.axvline(0); plt.tight_layout(); plt.savefig(F/"modality_did.png"); plt.close()
- loo=r["sae"]["loo"]; plt.figure(); plt.bar(list(loo),[v["mean"] for v in loo.values()]); plt.axhline(0); plt.savefig(F/"loo.png"); plt.close()
+ plt.yticks(range(len(ks)),ks); plt.axvline(0); plt.xlabel("Flip minus consistent activation (95% CI)"); plt.title("Modality difference-in-differences"); plt.tight_layout(); plt.savefig(F/"modality_did.png"); plt.close()
+ loo=r["sae"]["loo"]; plt.figure(); plt.bar(list(loo),[v["mean"] for v in loo.values()]); plt.axhline(0); plt.ylabel("Mean LOO delta"); plt.title("Leave-one-feature-out"); plt.tight_layout(); plt.savefig(F/"loo.png"); plt.close()
  mod=r["sae"]["modality"]; plt.figure(figsize=(8,4))
  x=list(mod); plt.bar([i-.2 for i in range(len(x))],[mod[k]["flip"]["text_mean"] for k in x],width=.4,label="text flip")
  plt.bar([i+.2 for i in range(len(x))],[mod[k]["flip"]["vision_mean"] for k in x],width=.4,label="vision flip")
- plt.xticks(range(len(x)),x); plt.legend(); plt.savefig(F/"modality.png"); plt.close()
- g=r["causal"]["generation"]; plt.figure(); plt.bar(["RER","CFR"],[g["rer"],g["cfr"]]); plt.ylim(0,1); plt.savefig(F/"generation.png"); plt.close()
- plt.figure(); plt.bar(list(r["sae"]["norm_ratios"]),list(r["sae"]["norm_ratios"].values())); plt.axhline(2); plt.yscale("log"); plt.savefig(F/"sae_norms.png"); plt.close()
+ plt.xticks(range(len(x)),x); plt.ylabel("Mean activation, flip items"); plt.title("Modality activation"); plt.legend(); plt.tight_layout(); plt.savefig(F/"modality.png"); plt.close()
+ g=r["causal"]["generation"]; plt.figure(); plt.bar([f"RER\nn={g['rer_n']}",f"CFR\nn={g['cfr_n']}, baseline-correct {g['cfr_baseline_correct_n']}"],[g["rer"],g["cfr"]]); plt.ylim(0,1); plt.ylabel("Rate"); plt.title("Generation evaluation"); plt.tight_layout(); plt.savefig(F/"generation.png"); plt.close()
+ plt.figure(); plt.bar(list(r["sae"]["norm_ratios"]),list(r["sae"]["norm_ratios"].values())); plt.axhline(2,label="Gate upper bound 2"); plt.yscale("log"); plt.ylabel("Norm ratio (log)"); plt.title("SAE feature norm ratios"); plt.legend(); plt.tight_layout(); plt.savefig(F/"sae_norms.png"); plt.close()

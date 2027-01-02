@@ -14,7 +14,7 @@ Features [15589, 6606, 2071, 15056, 7044]; norm ratios {'15589': 145.4, '6606': 
 - Sufficiency set $-$ wrong-item: +0.0015 CI [-0.0177,+0.0212] n=16
 - Sufficiency set $-$ norm-random: +0.1088 CI [-0.0057,+0.2490] n=16
 - Sufficiency set $-$ sign-flip: +0.1506 CI [+0.0479,+0.2714] n=16
-Generation RER 0.0625 CFR 0.0
+Generation RER 0.0625 (n=16) CFR 0.0 (n=16, baseline-correct n=4)
 
 ## Project status
 Framework goal: given model+task discover circuit, evaluate faithfulness, act prune/quantize/edit/steer/fine-tune, export reloadable HF checkpoint.
