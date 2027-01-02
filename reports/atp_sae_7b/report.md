@@ -22,14 +22,14 @@ Discover: AtP candidate site + SAE top-5, edges [] not complete graph. Evaluate:
 ## Three failure points
 Unlocalized routing: mlp_out18 candidate, layer/head profile NOT_MEASURED.
 Unfalsifiable correctness: sufficiency positive, wrong-item equal, necessity null, RER 0.0625 CFR 0.
-Theory-practice: formal gates/provenance enforced, computational graph not validated. GLM-5.3-Flash NOT_EVALUABLE.
+Theory-practice: action blocking tested; provenance hashes recorded, full audit pending, computational graph not validated. GLM-5.3-Flash NOT_EVALUABLE.
 ## SAE quality
-| Site | EV heldout | L0 | Dead | Recon MSE | Gate |
-|---|---|---|---|---|---|
-| 7B mlp_out18 | 0.8814 | 64.0 | 0.0043 | 0.0383 | norm FAILED |
-| 3B mlp_out27 | 0.8819 | 32.0 | 0.2563 | 0.0518 | quality FAILED pilot |
+| Site | EV heldout | L0 | Dead | Never-active | Recon MSE | Quality gate |
+|---|---|---|---|---|---|---|
+| 7B mlp_out18 | 0.8814 | 64.0 | 0.0043 | 71 | 0.0383 | PASS; norm FAILED |
+| 3B mlp_out27 | 0.8819 | 32.0 | 0.2563 | 4200 | 0.0518 | quality FAILED pilot |
 ## Modality / LOO
-All features active text+vision flip+consistent; DiD point estimates in report.json, CIs include 0 in paper summary.
+All features active text+vision flip+consistent; DiD flip-minus-consistent CIs all include 0, values in report.json sae.modality_did.
 LOO only 6606 CI excludes 0: {'n': 16, 'mean': 0.07916348153958097, 'ci95': [0.035459986072964966, 0.12871742679271847]}
 ## Limitations / Nebius next
 Full AtP layer/head scan, exact patching, SAE capture, causal rerun, stability/robustness/generalization NOT_MEASURED.

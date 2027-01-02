@@ -3,6 +3,7 @@
   "atp": {
     "3b_pilot": {
       "chosen_site": "mlp_out27",
+      "model_revision": "NOT_RECOVERED",
       "recall_at_10": 0.855,
       "spearman": 0.98,
       "validated": "20 items (pilot)"
@@ -83,7 +84,10 @@
     },
     "generation": {
       "cfr": 0.0,
-      "rer": 0.0625
+      "cfr_baseline_correct_n": 4,
+      "cfr_n": 16,
+      "rer": 0.0625,
+      "rer_n": 16
     },
     "heldout": {
       "circuit_id": "3a7a37544f4c9156",
@@ -600,8 +604,11 @@
     "../rest-mechinterp/heldout_bundle/top5_sites_7b.json": "7d86d35f7dc3a2eb00dbd79ac246e3035dca990d4388bf1e3f8bfedd6b763c3f",
     "../rest-mechinterp/heldout_bundle/verdict_7b.json": "ebcff56b35a0a96e97c61de394340886eed48db0467e37b1c8cf14192e3e269e",
     "../rest-mechinterp/research_paper/data/atp_provenance.json": "35eb61ff51a33e320daebb3fce1c621bbd414e2902f5a9a5ea623180da79439c",
+    "../rest-mechinterp/research_paper/data/batch5_gate.json": "d05c7a1f7b942035eef415047d7b778683943ad3c5201a96652162e238d39f3b",
+    "../rest-mechinterp/research_paper/data/batch6_3b_gate.json": "ab5a27e058dbd33a022b2b2d39d835e5fc4c320a9f5cf493f1217d53c3147837",
     "../rest-mechinterp/research_paper/data/causal_bundle_contract.json": "cded194f0dec75aa0bd83126cfb1e6c42d16a14d88670722f5058a53bd1aaabe",
     "../rest-mechinterp/research_paper/data/heldout_contrasts.json": "ddb93b54efdd777bd4b023adf33afaf9a48a35762c57b8225fc6ce22b76abb81",
+    "../rest-mechinterp/research_paper/data/modality_activation_summary.json": "4a436f81aa8910adafde7cb86c262546b9d888e4e147a05b8b6a45f844fc5984",
     "../rest-mechinterp/research_paper/data/sae_quality.json": "38f47be95f1863b6cf9408c425420f553e9ca67b4e7739412231a362b5a5d89e",
     "../rest-mechinterp/research_paper/data/sae_quality_heldout.json": "e1cf7fe3f693f0c9bfb324f5102131a6f4d2ea995b91d2a7f5b60f5509195ab6",
     "../rest-mechinterp/research_paper/data/selection_manifest.json": "25b6614ada318611934f996b548db2006056e78c8288a07db8ecd29c4871e79c"
@@ -615,6 +622,98 @@
       15056,
       7044
     ],
+    "gates": {
+      "3B": {
+        "checks": {
+          "dead_feature_fraction": {
+            "max": 0.05,
+            "ok": false,
+            "value": 0.25628662109375
+          },
+          "ev": {
+            "min": 0.85,
+            "ok": true,
+            "value": 0.8817309958494801
+          },
+          "mean_l0": {
+            "max": 200.0,
+            "ok": true,
+            "value": 32.0
+          },
+          "recon_mse": {
+            "max": 0.05,
+            "ok": false,
+            "value": 0.05184510325371781
+          },
+          "smoke": {
+            "ok": true,
+            "present": true,
+            "required": true
+          }
+        },
+        "ckpt": "runs/rest_3b/sae/sae.pt",
+        "config": "configs/gates/sae.yaml",
+        "metrics": {
+          "dead_feature_fraction": 0.25628662109375,
+          "ev": 0.8817309958494801,
+          "mean_l0": 32.0,
+          "recon_mse": 0.05184510325371781,
+          "splice_ev": 0.0
+        },
+        "passed": false,
+        "train_log_summary": {
+          "ev_first": 0.04420689442084591,
+          "ev_last": 0.8817309958494801,
+          "loss_first": 0.5771052837371826,
+          "loss_last": 0.028967808932065964
+        }
+      },
+      "7B": {
+        "checks": {
+          "dead_feature_fraction": {
+            "max": 0.05,
+            "ok": true,
+            "value": 0.00433349609375
+          },
+          "ev": {
+            "min": 0.85,
+            "ok": true,
+            "value": 0.8813236400121828
+          },
+          "mean_l0": {
+            "max": 200.0,
+            "ok": true,
+            "value": 64.0
+          },
+          "recon_mse": {
+            "max": 0.05,
+            "ok": true,
+            "value": 0.03826329650645029
+          },
+          "smoke": {
+            "ok": true,
+            "present": true,
+            "required": true
+          }
+        },
+        "ckpt": "runs/rest_7b/sae/sae.pt",
+        "config": "configs/gates/sae.yaml",
+        "metrics": {
+          "dead_feature_fraction": 0.00433349609375,
+          "ev": 0.8813236400121828,
+          "mean_l0": 64.0,
+          "recon_mse": 0.03826329650645029,
+          "splice_ev": 0.0
+        },
+        "passed": true,
+        "train_log_summary": {
+          "ev_first": -0.05351308430423396,
+          "ev_last": 0.8813236400121828,
+          "loss_first": 0.37636369466781616,
+          "loss_last": 0.021583445370197296
+        }
+      }
+    },
     "heldout": {
       "3B": {
         "ckpt": "batch6_3b_sae.pt",
@@ -829,6 +928,173 @@
           "text_mean": 2.7510723620653152,
           "vision_freq": 1,
           "vision_mean": 1.8051692768931389
+        }
+      }
+    },
+    "modality_did": {
+      "15056": {
+        "consistent": {
+          "ci95": [
+            0.8809,
+            1.6931
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 1.2846,
+          "z_text": 1.9096,
+          "z_vision": 3.1942
+        },
+        "flip": {
+          "ci95": [
+            0.9072,
+            1.8229
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 1.3557,
+          "z_text": 1.932,
+          "z_vision": 3.2878
+        },
+        "flip_minus_consistent": {
+          "ci95": [
+            -0.5347,
+            0.6842
+          ],
+          "mean": 0.0711
+        }
+      },
+      "15589": {
+        "consistent": {
+          "ci95": [
+            2.5318,
+            3.2513
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 2.8747,
+          "z_text": 7.3994,
+          "z_vision": 10.2741
+        },
+        "flip": {
+          "ci95": [
+            2.9192,
+            3.503
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 3.2177,
+          "z_text": 7.529,
+          "z_vision": 10.7468
+        },
+        "flip_minus_consistent": {
+          "ci95": [
+            -0.1277,
+            0.797
+          ],
+          "mean": 0.3431
+        }
+      },
+      "2071": {
+        "consistent": {
+          "ci95": [
+            2.0112,
+            2.5872
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 2.2981,
+          "z_text": 6.3247,
+          "z_vision": 8.6227
+        },
+        "flip": {
+          "ci95": [
+            2.3902,
+            2.9362
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 2.6533,
+          "z_text": 6.2826,
+          "z_vision": 8.9359
+        },
+        "flip_minus_consistent": {
+          "ci95": [
+            -0.0411,
+            0.7538
+          ],
+          "mean": 0.3552
+        }
+      },
+      "6606": {
+        "consistent": {
+          "ci95": [
+            2.507,
+            3.4809
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 2.9915,
+          "z_text": 0.9177,
+          "z_vision": 3.9092
+        },
+        "flip": {
+          "ci95": [
+            2.4845,
+            3.587
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": 3.0219,
+          "z_text": 0.8657,
+          "z_vision": 3.8876
+        },
+        "flip_minus_consistent": {
+          "ci95": [
+            -0.7103,
+            0.7973
+          ],
+          "mean": 0.0304
+        }
+      },
+      "7044": {
+        "consistent": {
+          "ci95": [
+            -1.25,
+            -0.8709
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": -1.0522,
+          "z_text": 3.0655,
+          "z_vision": 2.0132
+        },
+        "flip": {
+          "ci95": [
+            -1.0467,
+            -0.8404
+          ],
+          "freq_text>0": 16,
+          "freq_vision>0": 16,
+          "n": 16,
+          "vision_minus_text": -0.9459,
+          "z_text": 2.7511,
+          "z_vision": 1.8052
+        },
+        "flip_minus_consistent": {
+          "ci95": [
+            -0.1095,
+            0.3276
+          ],
+          "mean": 0.1063
         }
       }
     },
