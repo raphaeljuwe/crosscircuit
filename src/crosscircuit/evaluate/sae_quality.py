@@ -67,3 +67,10 @@ if __name__ == "__main__":
     md = to_markdown(rows)
     open("docs/sae_quality.md", "w").write("# SAE quality\n\n" + md)
     print(md)
+
+def quality_from_frozen(path):
+ rows=json.load(open(path)); out=[]
+ for r in rows:
+  out.append({**r,"explained_variance":r.get("explained_variance"),
+   "status":"measured frozen artifact"})
+ return out

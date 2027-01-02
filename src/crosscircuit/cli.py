@@ -26,6 +26,8 @@ def main(argv=None):
     p.add_argument("--task", default="rest")
     p = sub.add_parser("demo")
     p.add_argument("--out", default="/tmp/crosscircuit-demo")
+    p = sub.add_parser("report")
+    p.add_argument("--artifacts", required=True); p.add_argument("--paper-data", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("verify"); p.add_argument("--path", required=True)
     p = sub.add_parser("act")
     p.add_argument("--verdict", required=True)
@@ -50,6 +52,11 @@ def main(argv=None):
             "scores": score_gap_closed(scoring)}, indent=2))
         return 0
 
+    if args.cmd == "report":
+        from .report import build_report
+        try: r=build_report(args.artifacts,args.paper_data,args.out)
+        except Exception as e: print(f"report failed: {e}",file=sys.stderr); return 3
+        print(json.dumps({"verdict":r["verdict"],"out":args.out},indent=2)); return 0
     if args.cmd == "demo":
         return _demo(args.out)
 
