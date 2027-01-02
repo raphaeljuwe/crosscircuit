@@ -5,3 +5,5 @@ __pycache__/
 build/
 dist/
 .DS_Store
+fixtures/causal_batch9_7b.json
+fixtures/causal_batch10_7b.json
